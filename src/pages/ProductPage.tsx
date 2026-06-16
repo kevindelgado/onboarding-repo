@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { StarRating } from '../components/StarRating';
 
 export function ProductPage() {
   const { productId } = useParams<{ productId: string }>();
@@ -10,13 +11,19 @@ export function ProductPage() {
   const [quantity, setQuantity] = useState(1);
 
   const product = products.find((p) => p.id === productId);
+  const [averageRating, setAverageRating] = useState(product?.rating ?? 0);
+  const [ratingCount, setRatingCount] = useState(product?.ratingCount ?? 0);
+  const [userRating, setUserRating] = useState(0);
 
   useEffect(() => {
     setIsLoading(true);
     setQuantity(1);
+    setAverageRating(product?.rating ?? 0);
+    setRatingCount(product?.ratingCount ?? 0);
+    setUserRating(0);
     const timer = setTimeout(() => setIsLoading(false), 200);
     return () => clearTimeout(timer);
-  }, [productId]);
+  }, [productId, product]);
 
   if (isLoading) {
     return (
@@ -78,6 +85,19 @@ export function ProductPage() {
     }
   };
 
+  const handleRateProduct = (rating: number) => {
+    if (userRating) {
+      const updatedAverage = (averageRating * ratingCount - userRating + rating) / ratingCount;
+      setAverageRating(updatedAverage);
+    } else {
+      const updatedAverage = (averageRating * ratingCount + rating) / (ratingCount + 1);
+      setAverageRating(updatedAverage);
+      setRatingCount((count) => count + 1);
+    }
+
+    setUserRating(rating);
+  };
+
   return (
     <div style={{ backgroundColor: '#FAF9F7', minHeight: '100vh', padding: '40px 32px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
@@ -134,7 +154,7 @@ export function ProductPage() {
               style={{
                 fontFamily: '"Playfair Display", Georgia, serif',
                 color: '#1A1A1A',
-                marginBottom: '20px',
+                marginBottom: '12px',
                 fontSize: '36px',
                 fontWeight: '600',
                 letterSpacing: '-0.5px',
@@ -142,6 +162,9 @@ export function ProductPage() {
             >
               {product.name}
             </h1>
+            <div style={{ marginBottom: '20px' }}>
+              <StarRating rating={averageRating} ratingCount={ratingCount} />
+            </div>
             <span
               style={{
                 color: '#E07A5F',
@@ -163,6 +186,38 @@ export function ProductPage() {
             >
               {product.description}
             </p>
+            <div
+              style={{
+                marginBottom: '32px',
+                padding: '24px',
+                backgroundColor: '#FAF9F7',
+                borderRadius: '12px',
+                border: '1px solid #F0EEEB',
+              }}
+            >
+              <h2
+                style={{
+                  color: '#1A1A1A',
+                  fontSize: '18px',
+                  fontWeight: '600',
+                  marginBottom: '12px',
+                }}
+              >
+                Rate this product
+              </h2>
+              <StarRating
+                rating={userRating || averageRating}
+                onRate={handleRateProduct}
+                size={28}
+                showValue={false}
+                label="Rate this product"
+              />
+              {userRating > 0 && (
+                <p style={{ color: '#6B6B6B', fontSize: '14px', marginTop: '12px' }}>
+                  Thanks for rating this product {userRating} out of 5 stars.
+                </p>
+              )}
+            </div>
             <div
               style={{
                 display: 'flex',

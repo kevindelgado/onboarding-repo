@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
+import { StarRating } from './StarRating';
 import { theme } from '../theme';
 
 interface ProductCardProps {
@@ -49,6 +50,9 @@ export function ProductCard({ product }: ProductCardProps) {
             {product.name}
           </h3>
         </Link>
+        <div style={{ marginBottom: '12px' }}>
+          <StarRating rating={product.rating} ratingCount={product.ratingCount} />
+        </div>
         <p
           style={{
             color: theme.colors.textMuted,

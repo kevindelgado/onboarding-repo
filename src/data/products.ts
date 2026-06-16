@@ -10,6 +10,8 @@ export const products: Product[] = [
     description: 'Premium wireless headphones with noise cancellation and 30-hour battery life. Perfect for music lovers and professionals alike.',
     image: 'https://picsum.photos/seed/headphones/400/300',
     category: 'Electronics',
+    rating: 4.6,
+    ratingCount: 128,
   },
   {
     id: 'elec-2',
@@ -18,6 +20,8 @@ export const products: Product[] = [
     description: 'Feature-packed smartwatch with health tracking, GPS, and seamless smartphone integration. Water resistant up to 50 meters.',
     image: 'https://picsum.photos/seed/smartwatch/400/300',
     category: 'Electronics',
+    rating: 4.4,
+    ratingCount: 94,
   },
   {
     id: 'elec-3',
@@ -26,6 +30,8 @@ export const products: Product[] = [
     description: 'Portable Bluetooth speaker with rich bass and 360-degree sound. Perfect for outdoor adventures and home use.',
     image: 'https://picsum.photos/seed/speaker/400/300',
     category: 'Electronics',
+    rating: 4.2,
+    ratingCount: 76,
   },
   {
     id: 'elec-4',
@@ -34,6 +40,8 @@ export const products: Product[] = [
     description: 'Multi-port USB-C hub with HDMI, USB 3.0, and SD card reader. Essential for modern laptop users.',
     image: 'https://picsum.photos/seed/usbhub/400/300',
     category: 'Electronics',
+    rating: 4.1,
+    ratingCount: 52,
   },
   {
     id: 'cloth-1',
@@ -42,6 +50,8 @@ export const products: Product[] = [
     description: 'Classic denim jacket with a modern fit. Versatile style that pairs well with any outfit.',
     image: 'https://picsum.photos/seed/denimjacket/400/300',
     category: 'Clothing',
+    rating: 4.7,
+    ratingCount: 83,
   },
   {
     id: 'cloth-2',
@@ -50,6 +60,8 @@ export const products: Product[] = [
     description: 'Lightweight running shoes with responsive cushioning and breathable mesh upper. Built for performance.',
     image: 'https://picsum.photos/seed/runningshoes/400/300',
     category: 'Clothing',
+    rating: 4.5,
+    ratingCount: 111,
   },
   {
     id: 'cloth-3',
@@ -58,6 +70,8 @@ export const products: Product[] = [
     description: 'Soft 100% cotton t-shirt with a comfortable relaxed fit. Available in multiple colors.',
     image: 'https://picsum.photos/seed/tshirt/400/300',
     category: 'Clothing',
+    rating: 4.0,
+    ratingCount: 67,
   },
   {
     id: 'cloth-4',
@@ -66,6 +80,8 @@ export const products: Product[] = [
     description: 'Warm knit beanie perfect for cold weather. Soft acrylic blend keeps you cozy all winter.',
     image: 'https://picsum.photos/seed/beanie/400/300',
     category: 'Clothing',
+    rating: 4.3,
+    ratingCount: 41,
   },
   {
     id: 'home-1',
@@ -74,6 +90,8 @@ export const products: Product[] = [
     description: 'Elegant ceramic plant pot with drainage hole. Perfect for indoor plants and succulents.',
     image: 'https://picsum.photos/seed/plantpot/400/300',
     category: 'Home & Garden',
+    rating: 4.8,
+    ratingCount: 59,
   },
   {
     id: 'home-2',
@@ -82,6 +100,8 @@ export const products: Product[] = [
     description: 'Adjustable LED desk lamp with multiple brightness levels and color temperatures. USB charging port included.',
     image: 'https://picsum.photos/seed/desklamp/400/300',
     category: 'Home & Garden',
+    rating: 4.4,
+    ratingCount: 88,
   },
   {
     id: 'home-3',
@@ -90,6 +110,8 @@ export const products: Product[] = [
     description: 'Ultra-soft throw blanket perfect for cozy nights. Machine washable and available in various colors.',
     image: 'https://picsum.photos/seed/blanket/400/300',
     category: 'Home & Garden',
+    rating: 4.6,
+    ratingCount: 73,
   },
   {
     id: 'home-4',
@@ -98,5 +120,7 @@ export const products: Product[] = [
     description: 'Modern minimalist wall clock with silent movement. Adds style to any room while keeping you on time.',
     image: 'https://picsum.photos/seed/wallclock/400/300',
     category: 'Home & Garden',
+    rating: 4.2,
+    ratingCount: 35,
   },
 ];
